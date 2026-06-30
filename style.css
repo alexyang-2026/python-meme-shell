@@ -179,6 +179,7 @@ body {
 .meme {
     display: block;
     max-width: 250px;
+    width: min(180px, 400vw); /* Either the images are 180 px, or 40% of the viewport width (better for mobile) */
     margin-left: 42px;
     margin-top: 6px;
     margin-bottom: 6px;
