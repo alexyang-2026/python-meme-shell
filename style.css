@@ -1,0 +1,190 @@
+body {
+    display:flex;
+    flex-direction:column;
+    align-items: center;
+    background: #f7efe5;
+    font-family: Consolas, monospace;
+}
+
+#heading {
+    margin-bottom: 0;
+}
+
+#createdby {
+    margin-top: 0;
+    font-size: medium;
+}
+
+#pythonShell {
+    width: 615px;
+    height: 530px;
+    align-items: center;
+    border: 2px solid black;
+    border-radius: 15px;
+    background: #FFFFFF;
+
+    font-family: Consolas, monospace;
+    font-size: 14px;
+}
+
+#titleBar {
+    height:30px;
+    background: #eeeeee;
+    border-bottom: 1 px solid #d0d0d0;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-left: 14px;
+    gap: 8px;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+#consoleTitle {
+    padding-left: 38px;
+}
+
+#consoleSubtitle {
+    padding-left: 38px;
+    color: orangered;
+}
+
+#title {
+    position: absolute; /* take the title out of the title bar */
+    left: 50%; /* this places the beginning of the text "IDLE Shell" at the middle */
+    transform: translateX(-50%); /* Move this element left by 50% of its own width so it is centered */
+
+}
+
+.dot {
+    width:12px;
+    height:12px;
+    border-radius: 50%;
+}
+
+.red {background: red;}
+.yellow {background: yellow;}
+.green {background: green;}
+
+#console {
+    position: relative;
+    height: calc(100% - 30px);
+
+    padding-left: 10px;
+    line-height: 1.4;
+    
+    font-size: 14px;
+
+    overflow-y: auto; /* if scrolling becomes necessary, create a scrollbar. Otherwise, don't. */
+}
+
+#console::before { /* create an invisible element before the contents of #console */
+    content: "";   /* the pseudo-element created by ::before should be invisible */
+    position: absolute;
+    left: 42px;
+    top: 0;
+    bottom: 0;     /* stretch until the bottom of the console */
+    width: 2px;
+    height: var(--console-content-height); /* height = the value stored in the variable called --console-content-height, which javascript will change. */
+    background: #e5e5e5;
+}
+
+
+
+.inputLine {
+    display: flex; /* forces the prompt and editable span to sit next to each other so the cursor starts >>> | not |>>> */
+    align-items: center;
+
+}
+
+#inputArea{
+    border-left: 2px solid #e5e5e5;
+    padding-left: 6px;
+    flex: 1;
+}
+
+.shellInput {
+    flex: 1;
+    outline: none;
+    border: none;
+    box-shadow: none;
+    padding-left: 13px; /* start just to the right of the grey line */
+    white-space: pre; /* preserve whitespace so indentation works */
+}
+
+.prompt {
+    color: brown;
+}
+
+#console p {
+    margin: 0;
+}
+
+.cm-gutters {
+    display: none !important;
+}
+
+
+/* Makes every major CodeMirror layer white */
+/* This makes the line input's background white. Why?
+    --> I assumed that .cm-editor was the entire editor, and changing its background to white would change it too.
+    --> It turns out that CodeMirror has a nested mini-DOM, where .cm-scroller is a sublayer / subset of .cm-editor.
+
+    The entire tree strcture looks like this:
+
+    .cm-editor
+    │
+    └── .cm-scroller
+        │
+        └── .cm-content
+            │
+            ├── .cm-line
+            ├── .cm-line
+            ├── .cm-line
+            └── .cm-line
+    
+    So by changing the background of all of these white, I can make the entire line white. */
+
+
+.cm-editor,
+.cm-scroller,
+.cm-content,
+.cm-line {
+    background: white !important;
+}
+
+.cm-activeLine,
+.cm-activeLineGutter {
+    background: white !important;
+}
+
+.cm-selectionBackground,
+.cm-focused .cm-selectionBackground {
+    background: transparent !important;
+}
+
+.tok-keyword {
+    color: purple;
+}
+
+.tok-string {
+    color: green;
+}
+
+.tok-comment {
+    color: red;
+}
+
+.meme {
+    display: block;
+    max-width: 250px;
+    margin-left: 42px;
+    margin-top: 6px;
+    margin-bottom: 6px;
+}
+
+.memeContainer {
+    display: flex;
+    justify-content: flex-start;
+    gap: 0;
+}
