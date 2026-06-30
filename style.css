@@ -16,7 +16,8 @@ body {
 }
 
 #pythonShell {
-    width: 615px;
+    max-width: 650px;
+    width: 95vw;
     height: 530px;
     align-items: center;
     border: 2px solid black;

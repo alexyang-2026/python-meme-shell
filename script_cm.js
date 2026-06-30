@@ -7,18 +7,6 @@ import { indentWithTab } from "https://esm.sh/@codemirror/commands";
 import { syntaxHighlighting } from "https://esm.sh/@codemirror/language";
 import { classHighlighter } from "https://esm.sh/@lezer/highlight";
 
-/*
-// console.log("CodeMirror imported")
-
-const testEditor = new EditorView({
-    doc: 'print("Hello")',
-    extensions: [
-        basicSetup,
-        python()
-    ],
-    parent: document.querySelector("#cm-test")
-})
-*/
 
 let pyodide;
 
